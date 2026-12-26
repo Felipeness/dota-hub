@@ -27,6 +27,8 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    // Com forks, montar um jsdom por arquivo era 68% do tempo da suíte.
+    pool: 'vmThreads',
     globals: true,
     setupFiles: ['./src/setupTests.ts'],
   },
